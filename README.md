@@ -42,7 +42,7 @@
 
 ### 1. SQL (PostgreSQL) & Data Extraction
 - **CTEs:** Modularized complex business logic (such as 90-day active usage windows).
-- **Window Functions:** Used `ROW_NUMBER()` and `LAG()` to track customer behavior and spend shifts over time.
+- **Window Functions:** Used to track customer behavior and spend shifts over time.
 - **Multi-Table Joins:** Joined 10+ tables (`subscribers`, `recharges`, `site_daily`, `campaign_targets`) using conditional `CASE WHEN` logic.
 
 ### 2. Power BI (Executive Dashboarding)
