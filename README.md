@@ -5,7 +5,7 @@
 ![Kilele Mobile Dashboard Summary](Power%20BI%20Dashboard/06_Board_Pack_Summary.png)
 
 **[View Full Board Pack PDF](Power%20BI%20Dashboard/Board_Pack_Dashboard_2026-06-30.pdf)** · **[SQL Scripts](SQL%20Codes/)** · **[Excel Audit Workbooks](Excel%20Audits/)**  
-*(Note: Replace the PDF link above with a public Power BI "Publish to web" URL once generated—avoid `groups/me/` links, which require your login.)*
+
 
 ---
 
