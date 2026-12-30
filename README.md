@@ -68,6 +68,6 @@ images/    dashboard and summary screenshots
 
 ### **Win-back Campaign**
 
-![Win-back campaign](Power%20BI%20Dashboardd/05_Rudi_Nyumbani_Campaign.png)
+![Win-back campaign](Power%20BI%20Dashboard/05_Rudi_Nyumbani_Campaign.png)
 
 [Full dashboard PDF](Power%20BI%20Dashboard/Board_Pack_Dashboard_2026-06-30.pdf)
