@@ -1,64 +1,58 @@
-# 📱 Kilele Mobile: C-Level Strategy, KPI & Data Audit Pack
-> **"The Second Place Problem: Five Corrections for the Board."**  
-> Correcting 5 multi-million-KES boardroom misconceptions using PostgreSQL, auditable Excel models, and Power BI.
+# Telecom Business Performance Analysis: Five Questions for the Board
 
-![Kilele Mobile Dashboard Summary](Power%20BI%20Dashboard/06_Board_Pack_Summary.png)
+**PostgreSQL · Excel · Power BI** | Business simulation by DataSimHQ | Kilele Mobile, Kenya | Jan 2025 to Jun 2026
 
-**[View Full Board Pack PDF](Power%20BI%20Dashboard/Board_Pack_Dashboard_2026-06-30.pdf)** · **[SQL Scripts](SQL%20Codes/)** · **[Excel Audit Workbooks](Excel%20Audits/)**  
+![Network capacity dashboard](images/04_network_capacity.png)
 
+## Business problem
+The Chief Commercial Officer needed to check five numbers before a board meeting: active subscribers, a new night bundle, failed wallet withdrawals, network capacity and a win-back campaign.
 
----
+## Key findings
+| Question | Finding |
+|---|---|
+| How many subscribers are really active? | **30,716, not 33,235.** 2,519 (7.6%) counted as active only because of free promo credits. |
+| Did the night bundle add revenue? | **No sign that it did.** Adopters' average monthly spend fell 33% (KES 1,058 to 710) while non-adopters stayed near flat (561 to 549). |
+| Why do Coast withdrawals fail on payday? | **18.4% fail for lack of agent float**, against 2.6% to 3.0% elsewhere. Coast sub-agents are capped at KES 30,000; other regions start at 60,000. |
+| Is the Nyanza network fine? | **Not in Kisumu town.** All 24 live sites averaged above 95% busy-hour use (99.2% overall) in Jan–Jun 2026. The Nyanza average of 85.3% hides this. |
+| Did the win-back campaign work? | **No measurable effect.** Contacted and holdout groups converted at 8.52% vs 8.53% (wave 1) and 8.49% vs 8.47% (wave 2). |
 
-## Project Overview
-**Kilele Mobile** is a simulated Kenyan telecom operator (~11M subscribers). The Chief Commercial Officer (CCO) needed to present the true state of the business to the Board of Directors across five high-stakes areas: subscriber growth, product profitability, agent liquidity, network capacity, and marketing ROI.
+## Recommendations
+1. Count a subscriber as active only after network use or customer payment in the last 90 days.
+2. Review night bundle pricing before extending it to more customers.
+3. Raise the Coast sub-agent float limit to at least KES 60,000, with a higher limit around payday.
+4. Deliver the six overdue Kisumu sites (about 6,700 GB a day of design capacity).
+5. Do not repeat the win-back offer. Test a redesigned one tied to a paid action, with a holdout group.
 
-**My Role:** Data Analyst  
-- Extracted and audited raw transactional data across 10+ tables using **PostgreSQL**.  
-- Built zero-hardcode, finance-auditable **Excel** models and statistical tests.  
-- Designed a **6-page interactive Power BI Board Pack** with Bottom Line Up Front (BLUF) storytelling.
+## Data and grain
+40,000 sampled subscribers (a 1-in-275 sample) over 18 months. Money is in KES.
 
----
+| Table | One row is |
+|---|---|
+| `subscribers` | one subscriber |
+| `usage_monthly` | one subscriber in one month |
+| `bundle_purchases` | one purchase |
+| `kilelepay_transactions` | one wallet transaction |
+| `site_daily` | one site on one day |
 
-## The Five Business Problems Solved
+## Limitations
+- Subscriber and money figures are sample figures, not scaled to the whole operator.
+- Night bundle adopters chose themselves, so the spend drop is not proof of cause.
+- Saturation and customer loss in Kisumu move together; this does not prove one caused the other.
+- Some dashboard and workbook totals differ from the SQL figures because of different filters or definitions. The figures above come from SQL.
+- Data is simulated, and the database is not included.
 
-| # | Problem Area | The "Ghost" in the Data | The Audited Correction | Key Tool |
-| :--- | :--- | :--- | :--- | :--- |
-| **1** | **Data Quality** | **Ghost Subscribers:** 7.6% of "active" users were inflated by free 1 KES promo credits. | Corrected the active base from 33,235 down to the true **30,709**. | `SQL` / `Power BI` |
-| **2** | **Product Analytics** | **Usiku Cannibalization:** New night bundles ate daytime revenue. | Proved adopter revenue dropped **33%** (1,048 → 700 KES) despite higher data usage. | `DAX` / `Excel` |
-| **3** | **Operations** | **Coast Float Crisis:** 3.5M KES in failed KilelePay withdrawals. | Traced failures to a system cap (30K float vs. 95K nationally), exonerating agents. | `SQL` |
-| **4** | **Network Planning** | **Kisumu Crisis:** Regional average (86.9%) hid a localized meltdown. | Proved 100% of Kisumu's 24 towers ran at **99.5%** capacity, driving 30% silent churn. | `Power BI` |
-| **5** | **Marketing ROI** | **Campaign Illusion:** "8.5%" reactivation was pure statistical noise. | Used Standard Error math to prove the campaign had a **0.01%** true lift vs. holdout. | `Excel` |
+## Repository structure
+```
+sql/       six PostgreSQL scripts, numbered by question
+excel/     five audit workbooks
+powerbi/   dashboard export (PDF)
+images/    dashboard and summary screenshots
+```
 
----
+## Dashboard pages
+![Active subscriber base](images/01_active_subscriber_base.png)
+![Night bundle impact](images/02_night_bundle_impact.png)
+![Agent float failures](images/03_agent_float_failures.png)
+![Win-back campaign](images/05_winback_campaign.png)
 
-## Data Modeling, Grain & Validation Discipline
-- **Explicit Table Grain:** Modeled Power BI as a **Star Schema** anchored on a centralized `dim_date` table. Customer cohorts, daily tower metrics, and recharge/withdrawal records were isolated at their true business grain before joining to prevent fan-out duplication.
-- **Zero-Hardcode Reconciliation:** Every Excel audit workbook traces back to raw data via dynamic formulas (`XLOOKUP`, `INDEX/MATCH`, `SUMIFS`, `COUNTIFS`) reconciled against PostgreSQL outputs (`01`–`06`).
-- **Statistical Rigor:** Campaign ROI (`Rudi Nyumbani`) was validated using the **Standard Error of the difference between two proportions** against a holdout group.
-
----
-
-## Technical Toolkit & Techniques
-
-### 1. SQL (PostgreSQL) & Data Extraction
-- **CTEs:** Modularized complex business logic (such as 90-day active usage windows).
-- **Window Functions:** Used to track customer behavior and spend shifts over time.
-- **Multi-Table Joins:** Joined 10+ tables (`subscribers`, `recharges`, `site_daily`, `campaign_targets`) using conditional `CASE WHEN` logic.
-
-### 2. Power BI (Executive Dashboarding)
-- **DAX Measures:** Built dynamic KPIs using `CALCULATE`, `FILTER`, `TREATAS`, and `VAR`.
-- **UI/UX Design:** 6-page report featuring custom navigation, dynamic titles, and executive BLUF captions.
-
-### 3. Excel (Finance & Audit)
-- **Audit-Ready Models:** Formula-driven reconciliation across all five business episodes.
-- **Hypothesis Testing:** Two-proportion Standard Error testing to separate true lift from organic noise.
-
----
-
-## Repository Structure
-- **`Excel Audits/`** — Finance-ready `.xlsx` audit workbooks for all 5 episodes + final Board Pack audit snapshot.
-- **`Power BI Dashboard/`** — Dashboard page screenshots (`01`–`06`) and the full PDF export (`Board_Pack_Dashboard_2026-06-30.pdf`).
-- **`SQL Codes/`** — Raw PostgreSQL scripts (`01`–`06`) for each finding.
-
----
-**Disclaimer:** This project uses simulated data provided by the DataSimHQ analytics sandbox. All customer names and MSISDNs are fictional.
+[Full dashboard PDF](powerbi/dashboard_export.pdf)
