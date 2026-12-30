@@ -42,10 +42,9 @@ The Chief Commercial Officer needed to check five numbers before a board meeting
 
 ## Repository structure
 ```
-sql/       six PostgreSQL scripts, numbered by question
 excel/     five audit workbooks
-powerbi/   dashboard export (PDF)
-images/    dashboard and summary screenshots
+powerbi/   dashboard (PDF) and screenshots
+sql/       six PostgreSQL scripts, numbered by question
 ```
 
 ## Dashboard pages
