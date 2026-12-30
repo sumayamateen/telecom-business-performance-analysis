@@ -52,22 +52,22 @@ images/    dashboard and summary screenshots
 
 ### **Active Subscriber Base**
 
-![Active subscriber base](Power BI Dashboard/01_Subscriber_Active_Base.png)
+![Active subscriber base](Power%20BI%20Dashboard/01_Subscriber_Active_Base.png)
 
 ### **Night Bundle Impact**
 
-![Night bundle impact](Power BI Dashboard/02_Uski_Launch_Review.png)
+![Night bundle impact](Power%20BI%20Dashboard/02_Uski_Launch_Review.png)
 
 ### **Agent Float Failures**
 
-![Agent float failures](Power BI Dashboard/03_Kilelepay_Liquidity_Audit.png)
+![Agent float failures](Power%20BI%20Dashboard/03_Kilelepay_Liquidity_Audit.png)
 
 ### **Network Audit**
 
-![Network Audit](Power BI Dashboard/04_Kisumu_Network_Audit.png)
+![Network Audit](Power%20BI%20Dashboard/04_Kisumu_Network_Audit.png)
 
 ### **Win-back Campaign**
 
-![Win-back campaign](Power BI Dashboard/05_Rudi_Nyumbani_Campaign.png)
+![Win-back campaign](Power%20BI%20Dashboardd/05_Rudi_Nyumbani_Campaign.png)
 
-[Full dashboard PDF](Power BI Dashboard/Board_Pack_Dashboard_2026-06-30.pdf)
+[Full dashboard PDF](Power%20BI%20Dashboard/Board_Pack_Dashboard_2026-06-30.pdf)
