@@ -2,7 +2,7 @@
 
 **PostgreSQL · Excel · Power BI** | Business simulation by DataSimHQ | Kilele Mobile, Kenya | Jan 2025 to Jun 2026
 
-![Network capacity dashboard](Power BI Dashboard/06_Board_Pack_Summary.png)
+![Kilele Mobile Dashboard Summary](Power%20BI%20Dashboard/06_Board_Pack_Summary.png)
 ## Business problem
 The Chief Commercial Officer needed to check five numbers before a board meeting: active subscribers, a new night bundle, failed wallet withdrawals, network capacity and a win-back campaign.
 
@@ -49,7 +49,7 @@ images/    dashboard and summary screenshots
 ```
 
 ## Dashboard pages
-![Active subscriber base](images/01_active_subscriber_base.png)
+![Active subscriber base](Power BI Dashboard/01_Subscriber_Active_Base.png)
 ![Night bundle impact](images/02_night_bundle_impact.png)
 ![Agent float failures](images/03_agent_float_failures.png)
 ![Win-back campaign](images/05_winback_campaign.png)
