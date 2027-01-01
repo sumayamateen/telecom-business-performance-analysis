@@ -37,7 +37,7 @@ The Chief Commercial Officer needed to check five numbers before a board meeting
 - Subscriber and money figures are sample figures, not scaled to the whole operator.
 - Night bundle adopters chose themselves, so the spend drop is not proof of cause.
 - Saturation and customer loss in Kisumu move together; this does not prove one caused the other.
-- Some dashboard and workbook totals differ from the SQL figures because of different filters or definitions. The figures above come from SQL.
+- Some dashboard and workbook totals differ from the SQL figures because of different filters or definitions.
 - Data is simulated, and the database is not included.
 
 ## Repository structure
